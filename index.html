@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Despentsa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,500..700,0..100&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#F6F1E7; --surface:#FFFFFF; --surface-2:#FAF7F0; --ink:#1E2A22; --ink-2:#55615A; --ink-3:#8A948D;
@@ -270,7 +270,7 @@
   .ob-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;} .ob-brand h1{font:700 44px/1 var(--serif);letter-spacing:-.025em;}
   .ob-tag{text-align:center;color:var(--ink-2);font-size:17px;margin:8px 0 24px;}
   .ob-points{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:14px;}
-  .ob-points li{display:flex;gap:14px;align-items:flex-start;} .ob-points .ic{color:var(--brand);margin-top:2px;width:26px;height:26px;}
+  .ob-points li{display:flex;gap:14px;align-items:flex-start;} .ob-points .ic{color:var(--brand);}
   .ob-points b{display:block;font-size:15.5px;} .ob-points span{color:var(--ink-2);font-size:14px;}
   .ob .btn.lg + .btn.lg{margin-top:10px;}
   .ob .center{text-align:center;margin-top:8px;}
@@ -287,6 +287,137 @@
   .err{background:var(--red-soft);color:var(--red);padding:12px 14px;border-radius:14px;font-size:14px;font-weight:600;margin-bottom:14px;}
   .err small{display:block;font-weight:400;margin-top:4px;}
 
+
+  /* =====================================================================
+     v2.1 · Diseño: profundidad, tipografía, movimiento, inicio y modo tienda
+     ===================================================================== */
+  :root{--shadow:0 1px 2px rgba(30,42,34,.04),0 6px 16px rgba(30,42,34,.05),0 18px 40px rgba(30,42,34,.06);--brand-2:color-mix(in srgb,var(--brand) 72%,#000);}
+  body{background:radial-gradient(1100px 520px at 88% -140px,color-mix(in srgb,var(--brand) 14%,transparent),transparent 70%),radial-gradient(800px 480px at -12% 6%,color-mix(in srgb,#E2A04B 12%,transparent),transparent 65%),var(--bg);background-attachment:fixed;}
+  .page-head h1,.cat-name,.sheet-head h2,.brand-name,.ob h2,.ob-brand h1,.empty h3,.hero-txt h2,.greet h1,.sec-h h3,.shop-title b,.ring-n b,.stat b,.cta .big{font-variation-settings:"SOFT" 80;}
+  .btn{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 88%,#fff),var(--brand));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 14px color-mix(in srgb,var(--brand) 26%,transparent);}
+  .btn.ghost,.btn.soft,.btn.danger{box-shadow:none;}
+  .btn.ghost{background:var(--surface);} .btn.soft{background:var(--brand-soft);} .btn.danger{background:var(--red-soft);}
+  .fab{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 86%,#fff),var(--brand-2));}
+  .row{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--surface)) 0,var(--surface) 64%);border-radius:22px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;}
+  @media(hover:hover){.row:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(30,42,34,.05),0 14px 30px rgba(30,42,34,.10);}}
+  .ava{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 24%,var(--surface)),color-mix(in srgb,var(--c) 9%,var(--surface)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 20%,transparent);}
+  .ava .ic{width:27px;height:27px;}
+  .row.out .ava{background:linear-gradient(145deg,var(--red-soft),color-mix(in srgb,var(--red-soft) 60%,var(--surface)));}
+  .cat-pill{width:34px;height:34px;border-radius:12px;} .cat-pill .ic{width:19px;height:19px;}
+  .cat-name{font-size:20px;}
+  .card{border-radius:24px;}
+  .page-head{flex-wrap:wrap;} .page-head h1{font-size:32px;} .page-head .btn{white-space:nowrap;}
+  .tabs{grid-template-columns:repeat(4,1fr);border-radius:28px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 12px 40px rgba(20,30,24,.18),0 1px 0 rgba(255,255,255,.5) inset;}
+  .tabs button{font-size:11px;border-radius:21px;transition:background .2s,color .2s;}
+  .tabs button[aria-current="page"]{background:linear-gradient(180deg,var(--brand-soft),color-mix(in srgb,var(--brand-soft) 65%,var(--surface)));}
+  .tabs button .ic{transition:transform .3s cubic-bezier(.3,1.6,.5,1);}
+  .tabs button[aria-current="page"] .ic{transform:translateY(-1px) scale(1.12);}
+  .badge{left:calc(50% + 3px);}
+  .empty{border-radius:28px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,var(--surface)),var(--surface));}
+  .empty svg.hero{color:var(--brand);animation:float 5s ease-in-out infinite;}
+  @keyframes float{50%{transform:translateY(-6px)}}
+
+  /* movimiento */
+  @keyframes bump{40%{transform:scale(1.4)}}
+  @keyframes wig{30%{transform:rotate(-9deg) scale(1.1)}60%{transform:rotate(6deg)}}
+  @keyframes tick{0%{transform:scale(.55)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes ringin{from{stroke-dasharray:0 300}}
+  .row.pop .q b,.hrow.pop .q b{animation:bump .34s cubic-bezier(.3,1.6,.5,1);}
+  .row.pop .ava,.hrow.pop .ava{animation:wig .42s;}
+  .crow.tick .chk,.sitem.tick .schk{animation:tick .4s cubic-bezier(.3,1.6,.5,1);}
+  #view.enter .row,#view.enter .hcard,#view.enter .stat,#view.enter .crow{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms);}
+  #view.enter .ring .val{animation:ringin 1s cubic-bezier(.2,.8,.2,1) both;}
+  .cat .card>:nth-child(2){--i:1}
+  .cat .card>:nth-child(3){--i:2}
+  .cat .card>:nth-child(4){--i:3}
+  .cat .card>:nth-child(5){--i:4}
+  .cat .card>:nth-child(6){--i:5}
+  .cat .card>:nth-child(7){--i:6}
+  .cat .card>:nth-child(8){--i:7}
+  .cat .card>:nth-child(9){--i:8}
+  .cat .card>:nth-child(10){--i:9}
+
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;}
+  .confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:fall 1.7s cubic-bezier(.25,.6,.4,1) forwards;}
+  @keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--r));}}
+
+  /* inicio */
+  .greet{margin:10px 0 18px;} .greet small{display:block;color:var(--ink-3);font-size:13px;font-weight:700;letter-spacing:.03em;margin-bottom:4px;}
+  .greet h1{font:600 32px/1.08 var(--serif);letter-spacing:-.02em;}
+  .hcard{background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px;}
+  .hero-card{display:flex;align-items:center;gap:18px;position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 17%,var(--surface)),var(--surface) 72%);}
+  .hero-card::before{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brand) 22%,transparent),transparent 70%);pointer-events:none;}
+  .ring{position:relative;width:108px;height:108px;flex:none;}
+  .ring svg{width:100%;height:100%;display:block;}
+  .ring .trk{fill:none;stroke:color-mix(in srgb,var(--ink) 9%,transparent);stroke-width:9;}
+  .ring .val{fill:none;stroke:var(--rc,var(--brand));stroke-width:9;stroke-linecap:round;}
+  .ring-n{position:absolute;inset:0;display:grid;place-content:center;text-align:center;}
+  .ring-n b{font:700 31px/1 var(--serif);font-variant-numeric:tabular-nums;} .ring-n b small{font-size:15px;opacity:.55;margin-left:1px;}
+  .ring-n span{font-size:10.5px;color:var(--ink-3);font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-top:4px;}
+  .hero-txt{min-width:0;position:relative;} .hero-txt h2{font:600 23px/1.14 var(--serif);letter-spacing:-.015em;} .hero-txt p{color:var(--ink-2);font-size:14px;margin-top:7px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+  .stat{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 14px 13px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .15s;}
+  .stat:active{transform:scale(.96);}
+  .stat b{font:700 28px/1 var(--serif);font-variant-numeric:tabular-nums;} .stat span{font-size:12.5px;color:var(--ink-2);font-weight:600;}
+  .stat.out b{color:var(--red);} .stat.low b{color:var(--amber);} .stat.cad b{color:color-mix(in srgb,var(--amber) 70%,var(--red));}
+  .stat.zero{opacity:.62;} .stat.zero b{color:var(--ink-3);}
+  .cta{position:relative;overflow:hidden;border:0;color:var(--brand-ink);background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 90%,#fff),var(--brand-2));box-shadow:0 14px 34px color-mix(in srgb,var(--brand) 32%,transparent);}
+  .cta::after{content:"";position:absolute;right:-30px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.12);}
+  .cta-t{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+  .cta .big{font:700 40px/1 var(--serif);font-variant-numeric:tabular-nums;} .cta p{font-size:14px;opacity:.9;margin-top:2px;} .cta b{font-size:17px;display:block;}
+  .cta-b{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1;}
+  .cta .btn{flex:1;min-height:48px;white-space:nowrap;padding:0 10px;background:var(--brand-ink);color:var(--brand);box-shadow:0 4px 12px rgba(0,0,0,.14);}
+  .cta .btn.glass{background:rgba(255,255,255,.2);color:var(--brand-ink);box-shadow:none;border:1px solid rgba(255,255,255,.3);}
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px;} .sec-h h3{font:600 19px/1.1 var(--serif);} 
+  .hrow{display:flex;align-items:center;gap:12px;padding:10px 0;} .hrow + .hrow{border-top:1px solid var(--line);}
+  .hrow .info{flex:1;min-width:0;} .hrow .nm{white-space:nowrap;}
+  .hrow .ava{width:42px;height:42px;border-radius:14px;} .hrow .ava .ic{width:24px;height:24px;}
+  .hrow .q{flex:none;text-align:right;min-width:44px;} .hrow .q b{font-size:16px;}
+  .hplus{width:42px;height:42px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none;transition:transform .1s;} .hplus:active{transform:scale(.9);}
+  .hplus .ic{width:20px;height:20px;stroke-width:2.4;}
+  .last{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:13px;justify-content:center;margin:6px 0 0;} .last .ic{width:16px;height:16px;}
+
+  /* modo tienda */
+  .shop{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:radial-gradient(900px 420px at 50% -100px,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),var(--bg);animation:up .32s cubic-bezier(.2,.8,.2,1);}
+  .shop-top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;max-width:720px;width:100%;margin:0 auto;}
+  .shop-title{flex:1;min-width:0;} .shop-title b{font:600 24px/1.1 var(--serif);} .shop-title span{display:block;font-size:13px;color:var(--ink-3);margin-top:2px;}
+  .shop-prog{height:7px;margin:0 auto 4px;border-radius:4px;background:var(--line);overflow:hidden;max-width:calc(720px - 32px);width:calc(100% - 32px);}
+  .shop-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#9be3be));border-radius:4px;transition:width .4s cubic-bezier(.2,.8,.2,1);}
+  .shop-list{flex:1;overflow:auto;padding:6px 16px 150px;max-width:720px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch;}
+  .sgrp{margin-top:18px;} .sgrp h3{display:flex;align-items:center;gap:10px;font:600 17px/1 var(--serif);margin:0 2px 10px;color:color-mix(in srgb,var(--c) 75%,var(--ink));}
+  .sgrp h3 .cat-pill{width:30px;height:30px;border-radius:10px;} .sgrp h3 .cat-pill .ic{width:17px;height:17px;}
+  .sitem{display:flex;align-items:center;gap:16px;width:100%;min-height:70px;padding:12px 16px;margin-bottom:9px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;transition:opacity .25s,transform .1s;}
+  .sitem:active{transform:scale(.985);}
+  .sitem .schk{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--c);display:grid;place-items:center;color:transparent;flex:none;transition:background .15s;} .sitem .schk .ic{width:21px;height:21px;stroke-width:3;}
+  .sitem.done .schk{background:var(--c);color:#fff;}
+  .sitem .sn{flex:1;font-size:19px;font-weight:600;line-height:1.2;min-width:0;} .sitem .sq{font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;}
+  .sitem.out .sn::after{content:"Agotado";margin-left:8px;font-size:11px;font-weight:800;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle;}
+  .sitem.done{opacity:.5;} .sitem.done .sn{text-decoration:line-through;}
+  .shop-foot{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 62%,transparent);display:flex;justify-content:center;text-align:center;pointer-events:none;}
+  .shop-foot > *{pointer-events:auto;} .shop-foot .btn{width:min(420px,100%);} .shop-foot p{color:var(--ink-3);font-size:14px;padding-bottom:8px;}
+
+  /* personalización */
+  .sw{display:flex;gap:10px;} .sw button{width:30px;height:30px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);position:relative;transition:transform .15s;}
+  .sw button[aria-pressed="true"]{transform:scale(1.15);outline:3px solid color-mix(in srgb,var(--s) 40%,transparent);outline-offset:2px;}
+  :root[data-accent="terra"]{--brand:#B4532F;--brand-soft:#F6DFD3;--brand-ink:#FFFFFF;}
+  @media (prefers-color-scheme:dark){:root[data-theme="auto"][data-accent="terra"]{--brand:#E58B63;--brand-soft:#3E2519;--brand-ink:#111;}}
+  :root[data-theme="dark"][data-accent="terra"]{--brand:#E58B63;--brand-soft:#3E2519;--brand-ink:#111;}
+  :root[data-accent="mar"]{--brand:#2B6CA3;--brand-soft:#D9E7F3;--brand-ink:#FFFFFF;}
+  @media (prefers-color-scheme:dark){:root[data-theme="auto"][data-accent="mar"]{--brand:#6BB0E6;--brand-soft:#1B3248;--brand-ink:#111;}}
+  :root[data-theme="dark"][data-accent="mar"]{--brand:#6BB0E6;--brand-soft:#1B3248;--brand-ink:#111;}
+  :root[data-accent="ciruela"]{--brand:#7A3E7E;--brand-soft:#EBDCEC;--brand-ink:#FFFFFF;}
+  @media (prefers-color-scheme:dark){:root[data-theme="auto"][data-accent="ciruela"]{--brand:#C98BCE;--brand-soft:#36223A;--brand-ink:#111;}}
+  :root[data-theme="dark"][data-accent="ciruela"]{--brand:#C98BCE;--brand-soft:#36223A;--brand-ink:#111;}
+
+  /* onboarding */
+  .ob-stage{position:relative;height:178px;display:grid;place-items:center;margin:-6px 0 2px;}
+  .ob-stage .fl{position:absolute;width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow);color:var(--c);animation:float 5.5s ease-in-out infinite;animation-delay:var(--d);}
+  .ob-stage .fl .ic{width:27px;height:27px;}
+  .ob-points li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--shadow);align-items:center;}
+  .ob-points .tile{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand);} .ob-points .tile .ic{margin:0;width:24px;height:24px;}
+  .ob-brand h1{background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--brand) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
   @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 </style>
 </head>
@@ -301,6 +432,7 @@
   <div class="cartbar" id="cartbar" hidden></div>
   <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 </div>
+<div id="shop" class="shop" hidden></div>
 <div id="sheet-root"></div>
 <div id="toast-root" aria-live="polite"></div>
 
@@ -443,6 +575,11 @@ Object.assign(P, {
   snow:`${SNOW_ARM}<g transform="rotate(60 12 12)">${SNOW_ARM}</g><g transform="rotate(120 12 12)">${SNOW_ARM}</g><circle cx="12" cy="12" r="1.600" ${F}/>`
 });
 
+Object.assign(P, {
+  home:'<path d="M4 11.200 12 4l8 7.200V19a1.500 1.500 0 0 1-1.500 1.500H15v-5.500H9v5.500H5.500A1.500 1.500 0 0 1 4 19v-7.800Z"/>',
+  bag:'<path d="M5 8h14l-1 11.500a1.500 1.500 0 0 1-1.500 1.400h-9A1.500 1.500 0 0 1 6 19.500L5 8Z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/>',
+  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>'
+});
 const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || P.jar}</svg>`;
 
 // Logo: la «D» de Despentsa es un hueco de despensa con profundidad (pared lateral oscura, fondo y suelo de la balda)
@@ -596,9 +733,9 @@ const CATS_RAPIDAS = ['Nevera','Congelador','Armarios','Verduras','Frutas','Carn
 const S = {
   hogar: ls.get('alacena:hogar'),                 // {code, nombre, local?}
   data: { items: {}, extras: {}, hist: [], meta: {} },
-  tab: 'despensa', filtro: 'todo', q: '',
+  tab: 'inicio', filtro: 'todo', q: '', shop: false, pop: null, popc: null, wl: null,
   colapsadas: new Set(ls.get('alacena:colapsadas', [])),
-  sync: 'local', tema: ls.get('alacena:tema', 'auto'),
+  sync: 'local', tema: ls.get('alacena:tema', 'auto'), acento: ls.get('alacena:acento', 'verde'),
   ob: { step: 'inicio' }, installEvt: null, bas: {}
 };
 const lista = () => Object.values(S.data.items).sort(byName);
@@ -729,7 +866,7 @@ async function entrar(h){
   setHogar(h);
   const cached = ls.get('alacena:cache:' + h.code);
   S.data = cached ? normalizeDoc(cached) : { items: {}, extras: {}, hist: [], meta: {} };
-  S.tab = 'despensa'; S.filtro = 'todo'; S.q = '';
+  S.tab = 'inicio'; S.filtro = 'todo'; S.q = ''; S.shop = false; flashEnter();
   renderApp();
   if (h.local) setSync('local'); else await DB.connect(h.code);
 }
@@ -780,22 +917,98 @@ function renderApp(){
   renderTop();
   const g = grupos();
   const pend = [...g.out, ...g.low, ...g.forz].filter(p => !p.chk).length + g.extras.filter(x => !x.ok).length;
-  $('#tabs').innerHTML = [['despensa', 'jar', 'Despensa'], ['compra', 'cart', 'Compra'], ['ajustes', 'sliders', 'Ajustes']]
+  $('#tabs').innerHTML = [['inicio', 'home', 'Inicio'], ['despensa', 'jar', 'Despensa'], ['compra', 'cart', 'Compra'], ['ajustes', 'sliders', 'Ajustes']]
     .map(([t, i, l]) => `<button data-a="tab" data-t="${t}" ${S.tab === t ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span>${t === 'compra' && pend > 0 ? `<b class="badge">${pend}</b>` : ''}</button>`).join('');
   const fab = $('#fab'); fab.hidden = S.tab !== 'despensa'; fab.innerHTML = `${ic('plus')}<span>Añadir</span>`;
   renderView();
   renderCartbar();
+  renderShop();
+  S.pop = null; S.popc = null;
 }
+function flashEnter(){ const v = $('#view'); if (!v) return; v.classList.add('enter'); clearTimeout(flashEnter.t); flashEnter.t = setTimeout(() => v.classList.remove('enter'), 1100); }
 function renderView(){
-  if (S.tab === 'despensa') { if (!$('#d-list')) mountDespensa(); renderDespensa(); }
+  if (S.tab === 'inicio') renderInicio();
+  else if (S.tab === 'despensa') { if (!$('#d-list')) mountDespensa(); renderDespensa(); }
   else if (S.tab === 'compra') { if (!$('#c-list')) mountCompra(); renderCompra(); }
   else renderAjustes();
 }
-function setTab(t){ S.tab = t; $('#view').innerHTML = ''; window.scrollTo(0, 0); renderApp(); }
+function setTab(t){ S.tab = t; $('#view').innerHTML = ''; window.scrollTo(0, 0); flashEnter(); renderApp(); }
+
+/* ---------------- render: inicio ---------------- */
+function renderInicio(){
+  const all = lista(), g = grupos();
+  const nOut = all.filter(p => estado(p) === 'out').length, nLow = all.filter(p => estado(p) === 'low').length, nCad = all.filter(caduca).length;
+  const tracked = all.filter(p => p.avisar !== false).length, okc = Math.max(0, tracked - nOut - nLow);
+  const pct = tracked ? Math.round(okc / tracked * 100) : 100;
+  const total = g.out.length + g.low.length + g.forz.length + g.extras.length;
+  const pend = [...g.out, ...g.low, ...g.forz].filter(p => !p.chk).length + g.extras.filter(x => !x.ok).length;
+  const h = new Date().getHours(), saludo = h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
+  const f0 = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }), fecha = f0.charAt(0).toUpperCase() + f0.slice(1);
+  const C = 276.46, rc = pct >= 70 ? 'var(--brand)' : pct >= 40 ? 'var(--amber)' : 'var(--red)';
+  const greet = `<div class="greet"><small>${esc(fecha)}</small><h1>${saludo}</h1></div>`;
+  if (!all.length) {
+    $('#view').innerHTML = `<section class="page">${greet}${emptyHTML('Tu despensa está esperando', 'Empieza con unos básicos o añade lo que tienes en casa. En un minuto estará lista.',
+      `<div class="acts"><button class="btn" data-a="basicos">${ic('sparkle')} Empezar con básicos</button><button class="btn ghost" data-a="add">${ic('plus')} Añadir un producto</button></div>`)}</section>`;
+    return;
+  }
+  const rep = nOut + nLow;
+  const msg = rep === 0 ? 'Todo en orden' : `${rep} ${rep === 1 ? 'cosa por reponer' : 'cosas por reponer'}`;
+  const sub = rep === 0 ? (nCad ? `Ojo: ${nCad} ${nCad === 1 ? 'producto caduca' : 'productos caducan'} pronto.` : 'Tu despensa está al día. Buen trabajo.') : `${nOut ? nOut + ' agotado' + (nOut > 1 ? 's' : '') : ''}${nOut && nLow ? ' y ' : ''}${nLow ? nLow + ' con poco stock' : ''}.`;
+  const stat = (cls, n, l, f) => `<button class="stat ${cls} ${n ? '' : 'zero'}" data-a="goto" data-t="despensa" data-f="${f}" style="--i:${f === 'agotado' ? 1 : f === 'poco' ? 2 : 3}"><b>${n}</b><span>${l}</span></button>`;
+  const needs = [...g.out, ...g.low, ...all.filter(p => caduca(p) && estado(p) === 'ok')].slice(0, 5);
+  const row = p => { const e = estado(p), d = diasCad(p), c = catColor(p.categoria);
+    const tag = e === 'out' ? '<span class="tag out">Agotado</span>' : e === 'low' ? '<span class="tag low">Poco</span>' : `<span class="tag exp ${d < 0 ? 'bad' : ''}">${ic('cal')}${d < 0 ? 'Caducado' : d === 0 ? 'Hoy' : d === 1 ? 'Mañana' : d + ' días'}</span>`;
+    return `<div class="hrow${p.id === S.pop ? ' pop' : ''}" style="--c:${c}"><span class="ava">${ic(prodIcon(p))}</span><button class="info" data-a="edit" data-id="${p.id}"><span class="nm">${esc(p.nombre)}</span><span class="sub">${tag}</span></button><div class="q"><b>${fmt(p.cantidad)}</b><small>${esc(p.unidad)}</small></div><button class="hplus" data-a="inc" data-id="${p.id}" aria-label="Añadir ${esc(p.nombre)}">${ic('plus')}</button></div>`; };
+  const hst = S.data.hist[0];
+  $('#view').innerHTML = `<section class="page">${greet}
+    <div class="hcard hero-card" style="--rc:${rc}"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="val" cx="50" cy="50" r="44" stroke-dasharray="${(pct / 100 * C).toFixed(1)} 300" transform="rotate(-90 50 50)"/></svg><div class="ring-n"><b>${pct}<small>%</small></b><span>al día</span></div></div>
+      <div class="hero-txt"><h2>${msg}</h2><p>${sub}</p></div></div>
+    <div class="stats">${stat('out', nOut, 'Agotados', 'agotado')}${stat('low', nLow, 'Poco stock', 'poco')}${stat('cad', nCad, 'Caducan', 'caduca')}</div>
+    <div class="hcard cta" style="--i:4"><div class="cta-t"><span class="big">${pend}</span><div><b>${pend === 1 ? 'artículo' : 'artículos'} en tu lista</b><p>${total === 0 ? 'Nada pendiente por ahora.' : pend === 0 ? 'Todo marcado: ¡a finalizar!' : 'Listos para cuando vayas a comprar.'}</p></div></div>
+      <div class="cta-b"><button class="btn" data-a="shop-open">${ic('bag')} Modo tienda</button><button class="btn glass" data-a="tab" data-t="compra">Ver lista</button></div></div>
+    ${needs.length ? `<div class="hcard" style="--i:5"><div class="sec-h"><h3>Atención</h3><button class="link" data-a="goto" data-t="despensa" data-f="todo">Ver despensa</button></div>${needs.map(row).join('')}</div>` : ''}
+    <p class="last">${ic('clock')}${hst ? `Última compra ${haceCuanto(hst.t)} · ${hst.n} ${hst.n === 1 ? 'producto' : 'productos'}` : 'Aún no has registrado ninguna compra'}</p></section>`;
+}
+
+/* ---------------- modo tienda ---------------- */
+function shopClose(){ S.shop = false; try { S.wl && S.wl.release(); } catch {} S.wl = null; renderShop(); }
+function renderShop(){
+  const el = $('#shop'); if (!el) return;
+  if (!S.shop || !S.hogar) { el.hidden = true; el.innerHTML = ''; if (!$('#sheet')) document.body.style.overflow = ''; return; }
+  const g = grupos(), rows = [];
+  [...g.out, ...g.low, ...g.forz].forEach(p => rows.push({ k: 'chk', id: p.id, nm: p.nombre, cat: (p.categoria || 'Otros').trim() || 'Otros', q: `${fmt(comprar(p))} ${p.unidad}`, done: !!p.chk, out: estado(p) === 'out', tick: p.id === S.popc }));
+  g.extras.forEach(x => rows.push({ k: 'chkx', id: x.id, nm: x.nombre, cat: 'Otros', q: '', done: !!x.ok, out: false, tick: x.id === S.popc }));
+  const done = rows.filter(r => r.done).length, tot = rows.length, pct = tot ? Math.round(done / tot * 100) : 0;
+  const by = {}; rows.forEach(r => (by[r.cat] = by[r.cat] || []).push(r));
+  const grp = Object.keys(by).sort((a, b) => catRank(a) - catRank(b) || a.localeCompare(b, 'es')).map(cat => {
+    const its = by[cat].sort((a, b) => a.done - b.done || a.nm.localeCompare(b.nm, 'es')), c = catColor(cat);
+    return `<section class="sgrp" style="--c:${c}"><h3><span class="cat-pill">${ic(catIcon(cat))}</span>${esc(cat)}</h3>${its.map(r => `<button class="sitem ${r.done ? 'done' : ''} ${r.out ? 'out' : ''} ${r.tick ? 'tick' : ''}" data-a="${r.k}" data-id="${r.id}" role="checkbox" aria-checked="${r.done}" style="--c:${c}"><span class="schk">${ic('check')}</span><span class="sn">${esc(r.nm)}</span><span class="sq">${esc(r.q)}</span></button>`).join('')}</section>`;
+  }).join('');
+  const scroll = el.querySelector('.shop-list') ? el.querySelector('.shop-list').scrollTop : 0;
+  const first = el.hidden;
+  el.hidden = false; document.body.style.overflow = 'hidden';
+  el.innerHTML = `<div class="shop-top"><button class="x" data-a="shop-close" aria-label="Salir del modo tienda">${ic('close')}</button><div class="shop-title"><b>Modo tienda</b><span>${tot ? `${done} de ${tot} en el carro` : 'Lista vacía'}</span></div></div>
+    <div class="shop-prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    <div class="shop-list">${tot ? grp : emptyHTML('Nada que comprar', 'Tu lista está vacía. ¡Disfruta del paseo!')}</div>
+    <div class="shop-foot">${done ? `<button class="btn lg" data-a="shop-fin">${ic('check')} Finalizar compra · ${done}</button>` : tot ? '<p>Toca cada artículo al ponerlo en el carro</p>' : ''}</div>`;
+  const sl = el.querySelector('.shop-list'); if (sl && !first) sl.scrollTop = scroll;
+}
+function confetti(){
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const root = document.createElement('div'); root.className = 'confetti';
+  const cs = ['#3FA56B', '#E8B04A', '#E2762B', '#2A9BD6', '#C2452D', '#8A4FB5'];
+  for (let i = 0; i < 44; i++) {
+    const p = document.createElement('i');
+    p.style.cssText = `left:${Math.random() * 100}%;background:${cs[i % cs.length]};--dx:${(Math.random() * 160 - 80).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(Math.random() * .35).toFixed(2)}s;animation-duration:${(1.3 + Math.random() * .9).toFixed(2)}s`;
+    root.appendChild(p);
+  }
+  document.body.appendChild(root); setTimeout(() => root.remove(), 2600);
+}
 
 /* ---------------- render: despensa ---------------- */
 function mountDespensa(){
   $('#view').innerHTML = `<section class="page">
+    <div class="page-head"><div><h1>Tu despensa</h1><div class="sub" id="d-sub"></div></div></div>
     <div id="d-banner"></div>
     <label class="search">${ic('search')}<span class="sr">Buscar</span><input id="d-q" type="search" placeholder="Buscar en tu despensa" autocomplete="off" data-i="dq" value="${esc(S.q)}"></label>
     <div class="chips" id="d-chips" role="group" aria-label="Filtrar productos"></div>
@@ -809,7 +1022,7 @@ function rowHTML(p){
   else if (e === 'low') flags += `<span class="tag low">Poco</span>`;
   if (d !== null && d <= 3) flags += `<span class="tag exp ${d < 0 ? 'bad' : ''}">${ic('cal')}${d < 0 ? 'Caducado' : d === 0 ? 'Hoy' : d === 1 ? 'Mañana' : d + ' días'}</span>`;
   const sub = p.avisar !== false ? `mín. ${fmt(p.minimo)} ${esc(p.unidad)}` : 'sin aviso';
-  return `<div class="row ${e}" style="--c:${c}">
+  return `<div class="row ${e}${p.id === S.pop ? ' pop' : ''}" style="--c:${c}">
     <div class="row-top"><button class="ava" data-a="edit" data-id="${p.id}" aria-label="Editar ${esc(p.nombre)}" tabindex="-1">${ic(prodIcon(p))}</button><div class="flags">${flags}</div></div>
     <button class="info" data-a="edit" data-id="${p.id}" aria-label="Editar ${esc(p.nombre)}"><span class="nm">${esc(p.nombre)}</span><span class="sub">${sub}</span></button>
     <div class="step">
@@ -833,11 +1046,13 @@ function renderDespensa(){
     if (S.installEvt && !ls.get('alacena:instalar-no')) ban += `<div class="banner good"><div class="lead">${ic('phone')}<div><b>Instala Despentsa</b><span>Ábrela como una app, sin navegador.</span></div></div><span><button class="btn sm" data-a="install">Instalar</button></span></div>`;
   }
   $('#d-banner').innerHTML = ban;
+  const ncat = new Set(all.map(p => (p.categoria || 'Otros').trim().toLowerCase())).size;
+  $('#d-sub').textContent = all.length ? `${all.length} ${all.length === 1 ? 'producto' : 'productos'} · ${ncat} ${ncat === 1 ? 'categoría' : 'categorías'}` : 'Todavía no hay nada';
   $('#d-chips').innerHTML = all.length ? [['todo', 'Todo', ''], ['agotado', 'Agotados', 'out'], ['poco', 'Poco', 'low'], ['caduca', 'Caducan', '']]
     .filter(([k]) => k === 'todo' || n[k] > 0).map(([k, l, c]) => `<button class="chip ${c}" data-a="filtro" data-f="${k}" aria-pressed="${S.filtro === k}">${l}<em>${n[k]}</em></button>`).join('') : '';
   const box = $('#d-list');
   if (!all.length) {
-    box.innerHTML = emptyHTML('Tu despensa está vacía', 'Añade lo que tienes en casa y Despentsa te avisará cuando algo se acabe.',
+    box.innerHTML = emptyHTML('Aquí empieza todo', 'Añade lo que tienes en casa y Despentsa te avisará antes de que se acabe.',
       `<div class="acts"><button class="btn" data-a="basicos">${ic('sparkle')} Empezar con básicos</button><button class="btn ghost" data-a="add">${ic('plus')} Añadir un producto</button></div>`);
     return;
   }
@@ -862,19 +1077,19 @@ function renderDespensa(){
 /* ---------------- render: compra ---------------- */
 function mountCompra(){
   $('#view').innerHTML = `<section class="page">
-    <div class="page-head"><div><h1>Lista de la compra</h1><div class="sub" id="c-sub"></div></div><button class="btn ghost sm" data-a="compartir">${ic('share')} Compartir</button></div>
+    <div class="page-head"><div><h1>Lista de la compra</h1><div class="sub" id="c-sub"></div></div><div style="display:flex;gap:8px"><button class="btn ghost sm" data-a="compartir" aria-label="Compartir la lista">${ic('share')}</button><button class="btn sm" data-a="shop-open">${ic('bag')} Modo tienda</button></div></div>
     <form class="addline" id="c-form" autocomplete="off">${ic('plus')}<input id="c-q" name="q" placeholder="Añadir a la lista (p. ej. pilas, regalo…)" list="dl-prod" enterkeyhint="done"><datalist id="dl-prod"></datalist><button class="btn sm" type="submit">Añadir</button></form>
     <div id="c-list"></div></section>`;
 }
 function filaCompra(p){
   const st = paso(p), c = catColor(p.categoria);
-  return `<div class="crow ${p.chk ? 'done' : ''}" style="--c:${c}">
+  return `<div class="crow ${p.chk ? 'done' : ''}${p.id === S.popc ? ' tick' : ''}" style="--c:${c}">
     <button class="chk" data-a="chk" data-id="${p.id}" role="checkbox" aria-checked="${!!p.chk}" aria-label="Marcar ${esc(p.nombre)} como comprado">${ic('check')}</button>
     <div class="info"><span class="nm">${esc(p.nombre)}</span><span class="sub"><span>Tienes ${fmt(p.cantidad)} ${esc(p.unidad)}${p.avisar !== false ? ' · mín. ' + fmt(p.minimo) : ''}</span></span></div>
     <div class="step"><button data-a="bdec" data-id="${p.id}" aria-label="Comprar menos">${ic('minus')}</button><div class="q"><b>${fmt(comprar(p))}</b><small>${esc(p.unidad)}</small></div><button data-a="binc" data-id="${p.id}" aria-label="Comprar más">${ic('plus')}</button></div></div>`;
 }
 function filaExtra(x){
-  return `<div class="crow ${x.ok ? 'done' : ''}">
+  return `<div class="crow ${x.ok ? 'done' : ''}${x.id === S.popc ? ' tick' : ''}">
     <button class="chk" data-a="chkx" data-id="${x.id}" role="checkbox" aria-checked="${!!x.ok}" aria-label="Marcar ${esc(x.nombre)} como comprado">${ic('check')}</button>
     <div class="info"><span class="nm">${esc(x.nombre)}</span></div>
     <button class="rm" data-a="delx" data-id="${x.id}" aria-label="Quitar ${esc(x.nombre)} de la lista">${ic('close')}</button></div>`;
@@ -885,7 +1100,7 @@ function renderCompra(){
   $('#c-sub').textContent = h ? `Última compra: ${haceCuanto(h.t)} · ${h.n} ${h.n === 1 ? 'producto' : 'productos'}` : (total ? `${total} ${total === 1 ? 'artículo' : 'artículos'}` : '');
   $('#dl-prod').innerHTML = lista().map(p => `<option value="${esc(p.nombre)}">`).join('');
   const box = $('#c-list');
-  if (!total) { box.innerHTML = emptyHTML('Lista vacía', 'Cuando algo se agote o baje del mínimo aparecerá aquí solo. También puedes añadir lo que quieras arriba.'); return; }
+  if (!total) { box.innerHTML = lista().length ? emptyHTML('¡Nada que comprar!', 'Tu despensa está surtida. Cuando algo baje del mínimo, aparecerá aquí sin que hagas nada.') : emptyHTML('Tu lista está vacía', 'Añade productos a tu despensa y la lista se irá rellenando sola. También puedes apuntar aquí lo que quieras.'); return; }
   const grp = (cls, titulo, rows) => rows.length ? `<section class="grp ${cls}"><div class="grp-head"><i></i>${titulo}<em>${rows.length}</em></div><div class="card">${rows.join('')}</div></section>` : '';
   box.innerHTML = grp('out', 'Agotados', g.out.map(filaCompra)) + grp('low', 'Bajo mínimo', g.low.map(filaCompra)) + grp('forz', 'Añadidos por ti', g.forz.map(filaCompra)) + grp('ext', 'Otros', g.extras.map(filaExtra));
 }
@@ -915,6 +1130,8 @@ function renderAjustes(){
     </div></div>
     <div class="set"><h3>Apariencia</h3><div class="card"><div class="srow">${ic('moon')}<span class="t">Tema</span>
       <div class="seg">${[['auto', 'Auto'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([v, l]) => `<button data-a="tema" data-v="${v}" aria-pressed="${(S.tema === v) || (S.tema === 'auto' && v === 'auto')}">${l}</button>`).join('')}</div></div></div></div>
+    <div class="set"><div class="card"><div class="srow">${ic('sparkle')}<span class="t">Color de la app<small>Elige el que más te guste</small></span>
+      <div class="sw">${[['verde', '#2F6B4F'], ['terra', '#B4532F'], ['mar', '#2B6CA3'], ['ciruela', '#7A3E7E']].map(([k, c]) => `<button data-a="acento" data-v="${k}" style="--s:${c}" aria-pressed="${S.acento === k}" aria-label="Color ${k}"></button>`).join('')}</div></div></div></div>
     ${S.installEvt ? `<div class="set"><h3>App</h3><div class="card"><button class="srow" data-a="install">${ic('phone')}<span class="t">Instalar en este dispositivo<small>Se abre a pantalla completa, como una app</small></span></button></div></div>` : ios ? `<div class="set"><h3>App</h3><div class="card"><div class="srow">${ic('phone')}<span class="t">Añadir a la pantalla de inicio<small>En Safari: toca Compartir y luego «Añadir a pantalla de inicio».</small></span></div></div></div>` : ''}
     <div class="set"><h3>Tus datos</h3><div class="card">
       <button class="srow" data-a="export-json">${ic('down')}<span class="t">Descargar copia de seguridad<small>Un archivo con toda tu despensa (${all.length} productos)</small></span></button>
@@ -922,7 +1139,7 @@ function renderAjustes(){
       <input type="file" id="imp" accept="application/json,.json" hidden>
     </div></div>
     <div class="set"><div class="card"><button class="srow" data-a="salir">${ic('out')}<span class="t">${h.local ? 'Cambiar de despensa' : 'Salir de este hogar'}<small>${h.local ? 'Tus datos seguirán guardados en este dispositivo' : 'Dejarás de verlo aquí. Podrás volver con el código.'}</small></span></button></div></div>
-    <p class="foot">Despentsa · v2.0<br>Gratis, sin anuncios y sin cuentas.</p></section>`;
+    <p class="foot">Despentsa · v2.1<br>Gratis, sin anuncios y sin cuentas.</p></section>`;
 }
 
 /* ---------------- hoja: producto ---------------- */
@@ -1028,7 +1245,7 @@ function finalizar(){
   m.ex.forEach(x => { prev.extras[x.id] = clone(x); ops.push({ t: 'del', path: `extras.${x.id}` }); });
   const n = m.its.length + m.ex.length;
   ops.push({ t: 'set', path: 'hist', v: [{ t: now, n }, ...S.data.hist].slice(0, 12) });
-  mutate(ops);
+  mutate(ops); confetti();
   toast(`Compra guardada · ${m.its.length} ${m.its.length === 1 ? 'producto repuesto' : 'productos repuestos'}`, 'Deshacer', () => {
     const undo = [];
     Object.entries(prev.items).forEach(([id, p]) => undo.push({ t: 'set', path: `items.${id}`, v: p }));
@@ -1070,16 +1287,21 @@ const A = {
   'add-q': () => openProducto(null, { nombre: S.q }),
   basicos: () => openBasicos(),
   edit: el => openProducto(el.dataset.id),
-  inc: el => { const p = S.data.items[el.dataset.id]; if (!p) return; const ops = [{ t: 'inc', path: `items.${p.id}.cantidad`, v: paso(p) }]; if (p.cantidad <= 0) ops.push({ t: 'set', path: `items.${p.id}.chk`, v: false }); mutate(ops); },
-  dec: el => { const p = S.data.items[el.dataset.id]; if (!p || p.cantidad <= 0) return; mutate([{ t: 'inc', path: `items.${p.id}.cantidad`, v: -Math.min(paso(p), p.cantidad) }]); },
+  inc: el => { const p = S.data.items[el.dataset.id]; if (!p) return; S.pop = p.id; const ops = [{ t: 'inc', path: `items.${p.id}.cantidad`, v: paso(p) }]; if (p.cantidad <= 0) ops.push({ t: 'set', path: `items.${p.id}.chk`, v: false }); mutate(ops); },
+  dec: el => { const p = S.data.items[el.dataset.id]; if (!p || p.cantidad <= 0) return; S.pop = p.id; mutate([{ t: 'inc', path: `items.${p.id}.cantidad`, v: -Math.min(paso(p), p.cantidad) }]); },
   filtro: el => { S.filtro = el.dataset.f; renderApp(); },
   cat: el => { const c = el.dataset.c; S.colapsadas.has(c) ? S.colapsadas.delete(c) : S.colapsadas.add(c); ls.set('alacena:colapsadas', [...S.colapsadas]); renderApp(); },
-  chk: el => { const p = S.data.items[el.dataset.id]; if (p) mutate([{ t: 'set', path: `items.${p.id}.chk`, v: !p.chk }]); },
-  chkx: el => { const x = S.data.extras[el.dataset.id]; if (x) mutate([{ t: 'set', path: `extras.${x.id}.ok`, v: !x.ok }]); },
+  chk: el => { const p = S.data.items[el.dataset.id]; if (p) S.popc = p.id; if (p) mutate([{ t: 'set', path: `items.${p.id}.chk`, v: !p.chk }]); },
+  chkx: el => { const x = S.data.extras[el.dataset.id]; if (x) S.popc = x.id; if (x) mutate([{ t: 'set', path: `extras.${x.id}.ok`, v: !x.ok }]); },
   delx: el => { const x = clone(S.data.extras[el.dataset.id]); mutate([{ t: 'del', path: `extras.${x.id}` }]); toast(`Quitado: ${x.nombre}`, 'Deshacer', () => mutate([{ t: 'set', path: `extras.${x.id}`, v: x }])); },
   binc: el => { const p = S.data.items[el.dataset.id]; mutate([{ t: 'set', path: `items.${p.id}.buy`, v: comprar(p) + paso(p) }]); },
   bdec: el => { const p = S.data.items[el.dataset.id]; mutate([{ t: 'set', path: `items.${p.id}.buy`, v: Math.max(paso(p), comprar(p) - paso(p)) }]); },
   finalizar: () => finalizar(),
+  goto: el => { S.filtro = el.dataset.f || 'todo'; S.q = ''; setTab(el.dataset.t); },
+  'shop-open': async () => { S.shop = true; renderShop(); try { if (navigator.wakeLock) S.wl = await navigator.wakeLock.request('screen'); } catch {} },
+  'shop-close': () => shopClose(),
+  'shop-fin': () => { finalizar(); shopClose(); },
+  acento: el => { S.acento = el.dataset.v; ls.set('alacena:acento', S.acento); document.documentElement.dataset.accent = S.acento; renderApp(); },
   compartir: () => openSheet(sheetHead('Compartir la lista') + `<div class="menu">
     ${navigator.share ? `<button data-a="sh-native">${ic('share')}<span>Compartir…<small>Con cualquier app de tu móvil</small></span></button>` : ''}
     <button data-a="sh-wa">${ic('wa')}<span>WhatsApp<small>Enviar la lista como mensaje</small></span></button>
@@ -1184,13 +1406,14 @@ function renderOnboarding(){
   let h = '';
   if (o.step === 'inicio') {
     const n = legacyCount();
-    h = `<div class="ob-hero">${logo(104)}</div>
+    const fl = [['apple', 'Frutas', '2%', '3%', '0s'], ['fish', 'Pescado', '4%', '79%', '1.2s'], ['milk', 'Lácteos', '52%', '0%', '2.1s'], ['bread', 'Pan', '54%', '82%', '.6s'], ['veg', 'Verduras', '72%', '19%', '1.7s'], ['egg', 'Huevos', '74%', '66%', '2.6s']];
+    h = `<div class="ob-stage">${fl.map(([i, c, t, l, d]) => `<span class="fl" style="--c:${catColor(c)};top:${t};left:${l};--d:${d}">${ic(i)}</span>`).join('')}<div class="ob-hero">${logo(104)}</div></div>
       <div class="ob-brand"><h1>Despentsa</h1></div>
       <p class="ob-tag">Tu despensa, siempre al día.</p>
       <ul class="ob-points">
-        <li>${ic('bell')}<div><b>Sabe qué se acaba</b><span>Fija un mínimo y te avisa antes de quedarte sin nada.</span></div></li>
-        <li>${ic('cart')}<div><b>Lista de la compra automática</b><span>Marca lo comprado y la despensa se actualiza sola.</span></div></li>
-        <li>${ic('people')}<div><b>Para toda la casa</b><span>Compartid un código y veréis los cambios al instante.</span></div></li>
+        <li><span class="tile">${ic('bell')}</span><div><b>Sabe qué se acaba</b><span>Fija un mínimo y te avisa antes de quedarte sin nada.</span></div></li>
+        <li><span class="tile">${ic('cart')}</span><div><b>Lista de la compra automática</b><span>Marca lo comprado y la despensa se actualiza sola.</span></div></li>
+        <li><span class="tile">${ic('people')}</span><div><b>Para toda la casa</b><span>Compartid un código y veréis los cambios al instante.</span></div></li>
       </ul>
       ${n ? `<div class="legacy"><b>Hemos encontrado tu despensa anterior</b><span>${n} productos. Puedes seguir con ella tal cual.</span><button class="btn sm" data-a="ob-legacy">Seguir con mi despensa</button></div>` : ''}
       <button class="btn lg" data-a="ob-crear">Crear mi despensa</button>
@@ -1239,7 +1462,7 @@ async function unirse(code){
 }
 
 /* ---------------- arranque ---------------- */
-document.documentElement.dataset.theme = S.tema;
+document.documentElement.dataset.theme = S.tema; document.documentElement.dataset.accent = S.acento;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; if (S.hogar) renderApp(); });
 window.addEventListener('appinstalled', () => { S.installEvt = null; toast('Despentsa instalada'); });
 window.addEventListener('online', () => { if (S.hogar && !S.hogar.local) DB.connect(S.hogar.code); });
@@ -1249,7 +1472,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigat
   const u = new URL(location.href), hp = new URLSearchParams(location.hash.slice(1));
   const join = normCode(hp.get('c') || u.searchParams.get('c'));
   const tab = u.searchParams.get('tab'), accion = u.searchParams.get('accion');
-  if (['despensa', 'compra', 'ajustes'].includes(tab)) S.tab = tab;
+  if (['inicio', 'despensa', 'compra', 'ajustes'].includes(tab)) S.tab = tab;
   if (join || tab || accion) history.replaceState(null, '', location.pathname);
   if (S.hogar) {
     const cached = ls.get('alacena:cache:' + S.hogar.code);
