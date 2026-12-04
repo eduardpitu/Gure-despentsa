@@ -412,8 +412,8 @@
 
   /* onboarding */
   .ob-stage{position:relative;height:178px;display:grid;place-items:center;margin:-6px 0 2px;}
-  .ob-stage .fl{position:absolute;width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow);color:var(--c);animation:float 5.5s ease-in-out infinite;animation-delay:var(--d);}
-  .ob-stage .fl .ic{width:27px;height:27px;}
+  .ob-stage .fli{position:absolute;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow);animation:float 5.5s ease-in-out infinite;animation-delay:var(--d);}
+  .ob-stage .fli .ic{width:34px;height:34px;}
   .ob-points li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:var(--shadow);align-items:center;}
   .ob-points .tile{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand);} .ob-points .tile .ic{margin:0;width:24px;height:24px;}
   .ob-brand h1{background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--brand) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent;}
@@ -1928,7 +1928,7 @@ function renderOnboarding(){
   if (o.step === 'inicio') {
     const n = legacyCount();
     const fl = [['apple', 'Frutas', '2%', '3%', '0s'], ['fish', 'Pescado', '4%', '79%', '1.2s'], ['milk', 'Lácteos', '52%', '0%', '2.1s'], ['bread', 'Pan', '54%', '82%', '.6s'], ['veg', 'Verduras', '72%', '19%', '1.7s'], ['egg', 'Huevos', '74%', '66%', '2.6s']];
-    h = `<div class="ob-stage">${fl.map(([i, c, t, l, d]) => `<span class="fl" style="--c:${catColor(c)};top:${t};left:${l};--d:${d}">${ic(i)}</span>`).join('')}<div class="ob-hero">${logo(104)}</div></div>
+    h = `<div class="ob-stage">${fl.map(([i, c, t, l, d]) => `<span class="fli" style="top:${t};left:${l};--d:${d}">${fic(i)}</span>`).join('')}<div class="ob-hero">${logo(104)}</div></div>
       <div class="ob-brand"><h1>Despentsa</h1></div>
       <p class="ob-tag">Tu despensa, siempre al día.</p>
       <ul class="ob-points">
